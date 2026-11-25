@@ -31,3 +31,6 @@ Thumbs.db
 # Local Claude Code state
 .claude/settings.local.json
 .playwright-cli/
+
+# Third-party design skill (no license file shipped with it); stays on this machine only
+.claude/skills/ui-ux-pro-max/

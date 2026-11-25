@@ -3,7 +3,7 @@
 # The Postgres schema is derived as <category>_<slug> with "-" replaced by "_".
 
 title: "Olist: growth that does not come back"
-status: draft
+status: published
 featured: true
 headline: "Growth is bought, not kept: 97% of Olist's revenue comes from first orders, and only 3% of customers ever buy twice."
 summary: "Where does a Brazilian marketplace's growth come from, and does a bad delivery cost it repeat buyers? Almost all revenue is from first-time buyers, and late deliveries wreck reviews but barely move who comes back."
