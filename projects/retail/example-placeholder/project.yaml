@@ -2,8 +2,6 @@
 # Delete this folder when the first real retail project is added. It is hidden from the live site.
 title: "Example project (placeholder)"
 status: placeholder
-featured: true
-headline: "Placeholder headline: the one-sentence finding of the project goes here."
 summary: "Placeholder project with made-up numbers, used to test that the site builds from project.yaml."
 tools: [PostgreSQL, SQL, Python]
 
