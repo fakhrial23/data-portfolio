@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OG card</title>
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: #f9fafb; color: #111827;
+    display: flex; position: relative; overflow: hidden;
+  }
+  .bar { width: 14px; background: #2f4b7c; flex: none; }
+  .card { flex: 1; padding: 64px 80px 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .who { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #c8372d; flex: none; }
+  .role { font-size: 26px; font-weight: 400; color: #4b5563; margin-top: 8px; padding-left: 30px; }
+  h1 { margin: 0; font-size: 76px; line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; max-width: 960px; text-wrap: balance; }
+  ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .chip { font-size: 26px; font-weight: 500; color: #4b5563; background: #fff; border: 2px solid #e5e7eb; border-radius: 10px; padding: 6px 20px; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="card">
+    <div>
+      <div class="who"><span class="dot"></span>{{name}}</div>
+      <div class="role">{{role}}</div>
+    </div>
+    <h1>{{headline}}</h1>
+    <ul>{{skills}}</ul>
+  </div>
+</body>
+</html>

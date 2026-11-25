@@ -1,0 +1,73 @@
+/* Design tokens: calm dashboard look. Contrast is enforced by site/test/tokens.test.mjs.
+   The two dark blocks must stay identical (one for the OS setting, one for data-theme='dark').
+   Series colours: the dataviz skill's validated palette (slot 1 shifted toward indigo); re-validate with validate_palette.js before changing any. Light slots 3-5 are below 3:1 on white: allowed only because every chart has a data table (relief rule). */
+:root {
+  color-scheme: light;
+  --paper: #f9fafb;
+  --surface: #ffffff;
+  --ink: #111827;
+  --ink-2: #4b5563;
+  --rule: #e5e7eb;
+  --baseline: #d1d5db;
+  --mute-mark: #c4cad4;
+  --accent: #2f4b7c;
+  --accent-text: #2f4b7c;
+  --hanko: #c8372d;
+  --on-accent: #ffffff;
+  --series-1: #3b64c8;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --font-sans: 'Inter', 'Yu Gothic UI', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+    --paper: #0f1115;
+    --surface: #171a21;
+    --ink: #e7e9ee;
+    --ink-2: #a9afbb;
+    --rule: #262a33;
+    --baseline: #343945;
+    --mute-mark: #3b4150;
+    --accent: #8fa9dc;
+    --accent-text: #9db4e3;
+    --hanko: #e5675d;
+    --on-accent: #0f1115;
+    --series-1: #5b84e0;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #0ca30c;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0f1115;
+  --surface: #171a21;
+  --ink: #e7e9ee;
+  --ink-2: #a9afbb;
+  --rule: #262a33;
+  --baseline: #343945;
+  --mute-mark: #3b4150;
+  --accent: #8fa9dc;
+  --accent-text: #9db4e3;
+  --hanko: #e5675d;
+  --on-accent: #0f1115;
+  --series-1: #5b84e0;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+}

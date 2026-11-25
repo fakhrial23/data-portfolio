@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+
+const links = [
+  ['LinkedIn', profile.linkedin],
+  ['GitHub', profile.github],
+  ['Email', profile.email ? `mailto:${profile.email}` : ''],
+].filter(([, href]) => href);
+---
+<Base title="About" current="about">
+  <p class="eyebrow">About</p>
+  <h1>{profile.name}</h1>
+  <div class="about-body">
+    {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  {links.length > 0 && (
+    <div class="links">
+      {links.map(([label, href]) => <a href={href} rel="noopener">{label} ↗</a>)}
+    </div>
+  )}
+</Base>

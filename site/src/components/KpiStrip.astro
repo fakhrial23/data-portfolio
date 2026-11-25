@@ -1,0 +1,15 @@
+---
+// Key numbers computed from the project's JSON outputs (see projects.mjs computeKpis).
+const { kpis = [] } = Astro.props;
+---
+{kpis.length > 0 && (
+  <ul class="kpis">
+    {kpis.map((kpi) => (
+      <li class="kpi">
+        <div class="kpi-label">{kpi.label}</div>
+        <div class="kpi-value">{kpi.display}</div>
+        {kpi.note && <div class="kpi-note">{kpi.note}</div>}
+      </li>
+    ))}
+  </ul>
+)}

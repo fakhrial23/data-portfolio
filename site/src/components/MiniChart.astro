@@ -1,0 +1,54 @@
+---
+// Tiny preview of a project's first chart, drawn at build time from its own output JSON.
+// Geometry comes from src/lib/minichart.mjs; colours come from tokens so dark mode works.
+import { miniChart } from '../lib/minichart.mjs';
+
+const { chart } = Astro.props;
+const shape = chart ? miniChart(chart) : { kind: 'none' };
+const lastPoint = shape.kind === 'line' ? shape.points.split(' ').at(-1).split(',') : null;
+---
+{shape.kind !== 'none' && (
+  <svg
+    class="mini"
+    viewBox={`0 0 ${shape.width} ${shape.height}`}
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {shape.kind === 'line' && (
+      <>
+        <polyline
+          points={shape.points}
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
+        <line
+          x1={lastPoint[0]}
+          y1={lastPoint[1]}
+          x2={Number(lastPoint[0]) + 0.01}
+          y2={lastPoint[1]}
+          stroke="var(--accent)"
+          stroke-width="6"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
+      </>
+    )}
+    {shape.kind === 'bar' &&
+      shape.bars.map((bar) => (
+        <rect
+          x={bar.x}
+          y={bar.y}
+          width={bar.width}
+          height={bar.height}
+          rx="2"
+          fill="var(--accent)"
+          opacity="0.75"
+        />
+      ))}
+  </svg>
+)}

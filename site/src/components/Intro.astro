@@ -1,0 +1,39 @@
+---
+// Introduction card at the top of the home page. All text comes from src/data/profile.json;
+// empty fields are hidden (see introLinks in src/lib/home.mjs). The "at a glance" panel shows facts
+// counted from the build data (see glanceFacts); with no facts the card keeps a single column.
+import { introLinks } from '../lib/home.mjs';
+
+const { profile, hasProjects = false, facts = [] } = Astro.props;
+const links = introLinks(profile);
+const skills = profile.skills ?? [];
+---
+<section class:list={['intro', facts.length > 0 && 'intro-with-glance']}>
+  <div class="intro-main">
+    <h1>{profile.headline || profile.tagline}</h1>
+    <p class="intro-role">{profile.role}</p>
+    {skills.length > 0 && (
+      <ul class="tags" aria-label="Tools">
+        {skills.map((skill) => <li class="tag">{skill}</li>)}
+      </ul>
+    )}
+    {(hasProjects || links.length > 0) && (
+      <div class="actions">
+        {hasProjects && <a class="btn btn-primary" href="#projects">View projects</a>}
+        {links.map((link) => (
+          <a class="btn" href={link.href} rel={link.href.startsWith('mailto:') ? undefined : 'noopener'}>{link.label}</a>
+        ))}
+      </div>
+    )}
+  </div>
+  {facts.length > 0 && (
+    <dl class="glance">
+      {facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</section>

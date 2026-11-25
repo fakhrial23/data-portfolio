@@ -1,0 +1,43 @@
+---
+// One project in the library: the whole card is a link to the case study.
+// The preview is the project's first chart, drawn from its own output JSON (see MiniChart.astro),
+// with one number computed from the same rows (see cardstat.mjs) and the chart's takeaway title.
+import MiniChart from './MiniChart.astro';
+import { url } from '../lib/site.mjs';
+import { titleCase } from '../lib/projects.mjs';
+import { cardStat } from '../lib/cardstat.mjs';
+import { cardSummary } from '../lib/home.mjs';
+
+const { project } = Astro.props;
+const { meta, category, slug, status, featured, charts } = project;
+const tools = meta.tools ?? [];
+const titleId = `project-${category}-${slug}-title`;
+const chart = charts[0];
+const stat = chart ? cardStat(chart) : null;
+---
+<li>
+  <a class="project-card" href={url(`/p/${category}/${slug}/`)} aria-labelledby={titleId}>
+    <span class="pc-meta">
+      {titleCase(category)}
+      {featured && <span class="badge badge-featured">Featured</span>}
+      {status !== 'published' && <span class="badge">{status}</span>}
+    </span>
+    <h3 class="pc-title" id={titleId}>{meta.title}</h3>
+    <span class="pc-summary">{cardSummary(project)}</span>
+    {chart && (
+      <span class="pc-chart">
+        {stat && (
+          <span class="pc-stat">
+            <strong>{stat.value}</strong>
+            {stat.note && <span>{stat.note}</span>}
+          </span>
+        )}
+        <MiniChart chart={chart} />
+        {chart.title && <span class="pc-caption">{chart.title}</span>}
+      </span>
+    )}
+    {tools.length > 0 && (
+      <span class="pc-tags">{tools.map((tool) => <span class="tag">{tool}</span>)}</span>
+    )}
+  </a>
+</li>

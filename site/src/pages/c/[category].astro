@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getProjects } from '../../lib/site.mjs';
+import { groupByCategory, titleCase } from '../../lib/projects.mjs';
+
+export function getStaticPaths() {
+  const groups = groupByCategory(getProjects());
+  return [...groups].map(([category, projects]) => ({ params: { category }, props: { projects } }));
+}
+
+const { category } = Astro.params;
+const { projects } = Astro.props;
+---
+<Base title={titleCase(category)} current={`category:${category}`}>
+  <p class="eyebrow">Category</p>
+  <h1>{titleCase(category)}</h1>
+  <ul class="rows">{projects.map((project) => <ProjectRow project={project} />)}</ul>
+</Base>

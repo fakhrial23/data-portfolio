@@ -1,0 +1,6 @@
+[
+ {"method": "credit_card", "orders": 520},
+ {"method": "boleto", "orders": 210},
+ {"method": "voucher", "orders": 60},
+ {"method": "debit_card", "orders": 30}
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "first_review": "1 star",
+  "repeat_rate_90d": 0.0244,
+  "customers": 8694
+ },
+ {
+  "first_review": "2 stars",
+  "repeat_rate_90d": 0.0219,
+  "customers": 2470
+ },
+ {
+  "first_review": "3 stars",
+  "repeat_rate_90d": 0.0225,
+  "customers": 6526
+ },
+ {
+  "first_review": "4 stars",
+  "repeat_rate_90d": 0.0202,
+  "customers": 15019
+ },
+ {
+  "first_review": "5 stars",
+  "repeat_rate_90d": 0.0241,
+  "customers": 43178
+ }
+]

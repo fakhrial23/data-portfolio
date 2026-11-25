@@ -1,0 +1,202 @@
+[
+ {
+  "month": "2017-01-01",
+  "segment": "New customers",
+  "revenue": 133798.0
+ },
+ {
+  "month": "2017-01-01",
+  "segment": "Returning customers",
+  "revenue": 3145.0
+ },
+ {
+  "month": "2017-02-01",
+  "segment": "New customers",
+  "revenue": 280181.0
+ },
+ {
+  "month": "2017-02-01",
+  "segment": "Returning customers",
+  "revenue": 3381.0
+ },
+ {
+  "month": "2017-03-01",
+  "segment": "New customers",
+  "revenue": 420588.0
+ },
+ {
+  "month": "2017-03-01",
+  "segment": "Returning customers",
+  "revenue": 5030.0
+ },
+ {
+  "month": "2017-04-01",
+  "segment": "New customers",
+  "revenue": 397934.0
+ },
+ {
+  "month": "2017-04-01",
+  "segment": "Returning customers",
+  "revenue": 7915.0
+ },
+ {
+  "month": "2017-05-01",
+  "segment": "New customers",
+  "revenue": 566887.0
+ },
+ {
+  "month": "2017-05-01",
+  "segment": "Returning customers",
+  "revenue": 15824.0
+ },
+ {
+  "month": "2017-06-01",
+  "segment": "New customers",
+  "revenue": 487041.0
+ },
+ {
+  "month": "2017-06-01",
+  "segment": "Returning customers",
+  "revenue": 12611.0
+ },
+ {
+  "month": "2017-07-01",
+  "segment": "New customers",
+  "revenue": 561558.0
+ },
+ {
+  "month": "2017-07-01",
+  "segment": "Returning customers",
+  "revenue": 17196.0
+ },
+ {
+  "month": "2017-08-01",
+  "segment": "New customers",
+  "revenue": 639671.0
+ },
+ {
+  "month": "2017-08-01",
+  "segment": "Returning customers",
+  "revenue": 22233.0
+ },
+ {
+  "month": "2017-09-01",
+  "segment": "New customers",
+  "revenue": 694224.0
+ },
+ {
+  "month": "2017-09-01",
+  "segment": "Returning customers",
+  "revenue": 22879.0
+ },
+ {
+  "month": "2017-10-01",
+  "segment": "New customers",
+  "revenue": 744309.0
+ },
+ {
+  "month": "2017-10-01",
+  "segment": "Returning customers",
+  "revenue": 20447.0
+ },
+ {
+  "month": "2017-11-01",
+  "segment": "New customers",
+  "revenue": 1140548.0
+ },
+ {
+  "month": "2017-11-01",
+  "segment": "Returning customers",
+  "revenue": 31644.0
+ },
+ {
+  "month": "2017-12-01",
+  "segment": "New customers",
+  "revenue": 831268.0
+ },
+ {
+  "month": "2017-12-01",
+  "segment": "Returning customers",
+  "revenue": 30259.0
+ },
+ {
+  "month": "2018-01-01",
+  "segment": "New customers",
+  "revenue": 1068342.0
+ },
+ {
+  "month": "2018-01-01",
+  "segment": "Returning customers",
+  "revenue": 33578.0
+ },
+ {
+  "month": "2018-02-01",
+  "segment": "New customers",
+  "revenue": 944535.0
+ },
+ {
+  "month": "2018-02-01",
+  "segment": "Returning customers",
+  "revenue": 34952.0
+ },
+ {
+  "month": "2018-03-01",
+  "segment": "New customers",
+  "revenue": 1118673.0
+ },
+ {
+  "month": "2018-03-01",
+  "segment": "Returning customers",
+  "revenue": 33984.0
+ },
+ {
+  "month": "2018-04-01",
+  "segment": "New customers",
+  "revenue": 1122521.0
+ },
+ {
+  "month": "2018-04-01",
+  "segment": "Returning customers",
+  "revenue": 33728.0
+ },
+ {
+  "month": "2018-05-01",
+  "segment": "New customers",
+  "revenue": 1107077.0
+ },
+ {
+  "month": "2018-05-01",
+  "segment": "Returning customers",
+  "revenue": 38610.0
+ },
+ {
+  "month": "2018-06-01",
+  "segment": "New customers",
+  "revenue": 985980.0
+ },
+ {
+  "month": "2018-06-01",
+  "segment": "Returning customers",
+  "revenue": 34402.0
+ },
+ {
+  "month": "2018-07-01",
+  "segment": "New customers",
+  "revenue": 1007190.0
+ },
+ {
+  "month": "2018-07-01",
+  "segment": "Returning customers",
+  "revenue": 32594.0
+ },
+ {
+  "month": "2018-08-01",
+  "segment": "New customers",
+  "revenue": 965242.0
+ },
+ {
+  "month": "2018-08-01",
+  "segment": "Returning customers",
+  "revenue": 31732.0
+ }
+]

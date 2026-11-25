@@ -1,0 +1,54 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Sidebar from '../components/Sidebar.astro';
+import profile from '../data/profile.json';
+import { buildNav } from '../lib/nav.mjs';
+import { socialMeta } from '../lib/seo.mjs';
+import { themeInitScript } from '../lib/theme.mjs';
+import { getProjects, url } from '../lib/site.mjs';
+
+// current: 'home' | 'about' | `category:<slug>` (see src/lib/nav.mjs)
+const { title, description = profile.tagline, current = 'home' } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.role}`;
+const nav = buildNav(getProjects(), { current, href: url });
+// Social preview (LinkedIn, etc.): absolute urls need SITE_URL at build time; see src/lib/seo.mjs.
+const meta = socialMeta({
+  origin: Astro.site?.origin,
+  pagePath: Astro.url.pathname,
+  imagePath: url('/og.png'),
+  title: fullTitle,
+  description,
+  siteName: profile.name,
+  imageAlt: `${profile.name}: ${profile.role}`,
+});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    {meta.canonical && <link rel="canonical" href={meta.canonical} />}
+    {meta.tags.map((tag) => <meta property={tag.property} name={tag.name} content={tag.content} />)}
+    <script is:inline set:html={themeInitScript}></script>
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class="shell">
+      <Sidebar nav={nav} profile={profile} homeHref={url('/')} />
+      <main>
+        <div class="main-inner">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

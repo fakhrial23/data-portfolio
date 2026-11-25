@@ -1,0 +1,14 @@
+{
+  "name": "Fakhri Alhafizh",
+  "role": "Data & BI Analyst",
+  "tagline": "Data & BI analyst with a background in fintech and retail.",
+  "headline": "I turn raw tables into numbers a team can act on.",
+  "skills": ["SQL", "Python", "PostgreSQL", "BI"],
+  "bio": [
+    "I work with data in fintech and retail: turning raw tables into numbers a team can act on.",
+    "This site collects end-to-end analyses on public datasets. Each one starts from a business question and ends with a recommendation backed by numbers, and shows the source, the SQL, the quality checks and the limits of the data."
+  ],
+  "linkedin": "https://www.linkedin.com/in/your-name",
+  "github": "https://github.com/your-username",
+  "email": "you@example.com"
+}

@@ -1,0 +1,67 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Chart from '../../../components/Chart.astro';
+import KpiStrip from '../../../components/KpiStrip.astro';
+import { getProjects, url } from '../../../lib/site.mjs';
+import { titleCase } from '../../../lib/projects.mjs';
+
+export function getStaticPaths() {
+  return getProjects().map((project) => ({
+    params: { category: project.category, slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { meta, category, slug, status, charts, caseStudyHtml, toc, kpis, quality } = project;
+const dataset = meta.dataset ?? {};
+const runCommand = `uv run python -m shared.cli run ${category}/${slug}`;
+---
+<Base title={meta.title} description={meta.summary} current={`category:${category}`}>
+  <p class="eyebrow">
+    <a href={url('/')}>Work</a> / <a href={url(`/c/${category}/`)}>{titleCase(category)}</a>
+    {status !== 'published' && <span class="badge">{status}: hidden on the live site</span>}
+  </p>
+  <h1>{meta.title}</h1>
+  <p class="lede">{meta.summary}</p>
+  <KpiStrip kpis={kpis} />
+
+  <div class="project">
+    <div class="content">
+      {charts.map((chart) => <Chart chart={chart} />)}
+      <article class="prose" set:html={caseStudyHtml} />
+    </div>
+
+    <aside class="aside" aria-label="Evidence and contents">
+      {toc.length > 0 && (
+        <section class="hide-narrow">
+          <h2>Contents</h2>
+          <ol>{toc.map((item) => <li><a href={`#${item.id}`}>{item.text}</a></li>)}</ol>
+        </section>
+      )}
+      <section>
+        <h2>Evidence</h2>
+        <dl>
+          <dt>Dataset</dt>
+          <dd>
+            {dataset.source_url ? <a href={dataset.source_url} rel="noopener">{dataset.name}</a> : dataset.name}
+          </dd>
+          <dt>License</dt>
+          <dd>{dataset.license}</dd>
+          <dt>Tools</dt>
+          <dd>{(meta.tools ?? []).join(', ')}</dd>
+          {quality?.checks > 0 && (
+            <>
+              <dt>Data quality</dt>
+              <dd>{quality.passed} of {quality.checks} checks passed</dd>
+            </>
+          )}
+        </dl>
+      </section>
+      <section>
+        <h2>Reproduce</h2>
+        <code class="code">{runCommand}</code>
+      </section>
+    </aside>
+  </div>
+</Base>

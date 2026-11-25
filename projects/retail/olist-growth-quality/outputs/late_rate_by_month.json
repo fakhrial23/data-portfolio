@@ -1,0 +1,102 @@
+[
+ {
+  "month": "2017-01-01",
+  "late_rate": 0.0307,
+  "delivered_orders": 750
+ },
+ {
+  "month": "2017-02-01",
+  "late_rate": 0.0321,
+  "delivered_orders": 1653
+ },
+ {
+  "month": "2017-03-01",
+  "late_rate": 0.0558,
+  "delivered_orders": 2546
+ },
+ {
+  "month": "2017-04-01",
+  "late_rate": 0.0786,
+  "delivered_orders": 2303
+ },
+ {
+  "month": "2017-05-01",
+  "late_rate": 0.0361,
+  "delivered_orders": 3545
+ },
+ {
+  "month": "2017-06-01",
+  "late_rate": 0.0386,
+  "delivered_orders": 3135
+ },
+ {
+  "month": "2017-07-01",
+  "late_rate": 0.0343,
+  "delivered_orders": 3872
+ },
+ {
+  "month": "2017-08-01",
+  "late_rate": 0.0332,
+  "delivered_orders": 4193
+ },
+ {
+  "month": "2017-09-01",
+  "late_rate": 0.052,
+  "delivered_orders": 4150
+ },
+ {
+  "month": "2017-10-01",
+  "late_rate": 0.0529,
+  "delivered_orders": 4478
+ },
+ {
+  "month": "2017-11-01",
+  "late_rate": 0.1431,
+  "delivered_orders": 7288
+ },
+ {
+  "month": "2017-12-01",
+  "late_rate": 0.0838,
+  "delivered_orders": 5513
+ },
+ {
+  "month": "2018-01-01",
+  "late_rate": 0.0656,
+  "delivered_orders": 7069
+ },
+ {
+  "month": "2018-02-01",
+  "late_rate": 0.1599,
+  "delivered_orders": 6555
+ },
+ {
+  "month": "2018-03-01",
+  "late_rate": 0.2136,
+  "delivered_orders": 7003
+ },
+ {
+  "month": "2018-04-01",
+  "late_rate": 0.0531,
+  "delivered_orders": 6798
+ },
+ {
+  "month": "2018-05-01",
+  "late_rate": 0.0824,
+  "delivered_orders": 6749
+ },
+ {
+  "month": "2018-06-01",
+  "late_rate": 0.0136,
+  "delivered_orders": 6096
+ },
+ {
+  "month": "2018-07-01",
+  "late_rate": 0.0448,
+  "delivered_orders": 6156
+ },
+ {
+  "month": "2018-08-01",
+  "late_rate": 0.1039,
+  "delivered_orders": 6351
+ }
+]

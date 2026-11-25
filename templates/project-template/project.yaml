@@ -1,0 +1,38 @@
+# Metadata for one portfolio project. The website is generated from this file.
+# Category comes from the parent folder (projects/<category>/<slug>/), so it is not repeated here.
+# The Postgres schema is derived as <category>_<slug> with "-" replaced by "_".
+
+title: "Outcome-oriented title, e.g. 'Why late deliveries cost repeat purchases'"
+status: draft          # placeholder | draft | published  (only 'published' goes on the live site)
+# featured: true       # the ONE project listed first on the home page; then 'headline' (and a chart) are required
+# headline: "One sentence that states the finding, e.g. 'Growth leans on new customers: only 3% buy twice'."
+summary: "One or two sentences: the business question and the headline finding."
+tools: [PostgreSQL, SQL, Python]
+
+dataset:
+  name: ""             # e.g. "Olist Brazilian E-Commerce"
+  source_url: ""       # where anyone can download it
+  license: ""          # e.g. "CC BY-NC-SA 4.0"; check before using a dataset
+
+# Key numbers (max 4) shown at the top of the project page. They are computed from the
+# JSON files at build time, never typed in. agg: first | last | sum | max | min | mean | change_pct (last/first - 1).
+# format: number | percent (value is a ratio, 0.034 -> 3.4%) | compact | currency (needs currency: BRL).
+# kpis:
+#   - {label: "Repeat purchase rate", file: outputs/repeat_rate.json, column: rate, agg: last, format: percent, note: "90-day window"}
+
+# One entry per chart on the project page. Each reads a JSON file produced by
+# sql/03_analysis/<name>.sql (file name = output name). x/y are column names in that JSON.
+charts:
+  - id: example_chart
+    title: "Chart title that states the takeaway"
+    data: outputs/example_chart.json
+    type: line         # line | bar
+    x: month
+    y: value
+    caption: "Optional one-line reading guide."
+    # Optional keys:
+    # series: segment            # column that splits the data into several lines (one row per x and series)
+    # y_format: percent          # number | percent | compact | currency (currency needs 'currency: BRL')
+    # annotation: {x: "2025-04-01", text: "Promo ended"}   # label one point on a line chart
+    # highlight: credit_card     # bar charts: accent this x value, grey out the rest
+    # horizontal: true           # bar charts: ranked bars, good for long category names

@@ -1,0 +1,45 @@
+---
+// Auto / Light / Dark switch. Rendered hidden and revealed by the script below, so visitors without
+// JavaScript see nothing broken (the site then simply follows the system setting).
+// The saved choice is applied before first paint by themeInitScript in Base.astro.
+---
+<div class="theme" role="group" aria-label="Theme" hidden>
+  <button type="button" data-theme-choice="auto" aria-pressed="false">Auto</button>
+  <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+</div>
+
+<script>
+  import { applyTheme, parseTheme, saveTheme } from '../lib/theme.mjs';
+
+  const root = document.documentElement;
+  const groups = [...document.querySelectorAll('.theme')];
+
+  function storage() {
+    try {
+      return window.localStorage;
+    } catch {
+      return null; // blocked (some privacy modes): the choice then lasts for this page only
+    }
+  }
+
+  function showPressed(theme) {
+    for (const group of groups) {
+      for (const button of group.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+      }
+    }
+  }
+
+  showPressed(parseTheme(root.dataset.theme));
+  for (const group of groups) group.hidden = false;
+
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-theme-choice]') : null;
+    if (!button) return;
+    const theme = applyTheme(root, button.dataset.themeChoice);
+    saveTheme(storage(), theme);
+    showPressed(theme);
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+  });
+</script>

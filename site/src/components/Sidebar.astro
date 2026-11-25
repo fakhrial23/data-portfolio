@@ -1,0 +1,58 @@
+---
+// Navigation shell: a sidebar on wide screens and a top bar with a no-JS menu on narrow ones.
+// Both are rendered from the same `nav` model (see src/lib/nav.mjs); CSS shows one of them.
+import ThemeToggle from './ThemeToggle.astro';
+
+const { nav, profile, homeHref } = Astro.props;
+const items = [nav.home, ...nav.categories, nav.about];
+---
+<aside class="sidebar">
+  <a class="who" href={homeHref}>
+    <span class="who-name">{profile.name}</span>
+    <span class="who-role">{profile.role}</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li><a class="nav-link" href={nav.home.href} aria-current={nav.home.active ? 'page' : undefined}>{nav.home.label}</a></li>
+    </ul>
+    {nav.categories.length > 0 && (
+      <>
+        <div class="nav-label">Categories</div>
+        <ul class="nav-list">
+          {nav.categories.map((item) => (
+            <li><a class="nav-link" href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </>
+    )}
+    <ul class="nav-list" style="margin-top: 16px">
+      <li><a class="nav-link" href={nav.about.href} aria-current={nav.about.active ? 'page' : undefined}>{nav.about.label}</a></li>
+    </ul>
+  </nav>
+  <div class="sidebar-foot">
+    <ThemeToggle />
+    <p class="sidebar-note">All datasets are public and credited on each project page.</p>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="who" href={homeHref}>
+      <span class="who-name">{profile.name}</span>
+      <span class="who-role">{profile.role}</span>
+    </a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <nav aria-label="Main (mobile)">
+          <ul class="nav-list">
+            {items.map((item) => (
+              <li><a class="nav-link" href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+---
+import { url } from '../lib/site.mjs';
+import { titleCase } from '../lib/projects.mjs';
+
+const { project } = Astro.props;
+const { meta, category, slug, status } = project;
+---
+<li>
+  <a class="row" href={url(`/p/${category}/${slug}/`)}>
+    <span class="row-cat">{titleCase(category)}</span>
+    <span class="row-title">
+      {meta.title}
+      {status !== 'published' && <span class="badge">{status}</span>}
+      <span class="row-summary">{meta.summary}</span>
+    </span>
+    <span class="row-meta">{(meta.tools ?? []).join(' · ')}</span>
+  </a>
+</li>

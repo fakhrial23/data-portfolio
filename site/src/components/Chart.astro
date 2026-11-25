@@ -1,0 +1,240 @@
+---
+// One chart from project.yaml. Rows are embedded in the page (no network call).
+// Spec: line = 2px, markers >= 8px with a 2px surface ring, bars <= 24px with 4px rounded
+// data-end, hairline grid, legend for >= 2 series, direct end-labels when they do not collide,
+// hover crosshair/tooltip, and a data table for anyone who prefers numbers.
+const { chart } = Astro.props;
+const spec = {
+  id: chart.id,
+  type: chart.type,
+  x: chart.x,
+  y: chart.y,
+  series: chart.series ?? null,
+  yFormat: chart.y_format ?? 'number',
+  currency: chart.currency ?? null,
+  horizontal: chart.horizontal === true,
+  highlight: chart.highlight ?? null,
+  annotation: chart.annotation ?? null,
+  title: chart.title,
+  rows: chart.rows,
+};
+const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
+---
+<figure class="chart-figure">
+  <figcaption class="chart-title">{chart.title}</figcaption>
+  {chart.caption && <p class="chart-caption">{chart.caption}</p>}
+  <div class="chart-legend"></div>
+  <div class="chart" data-chart={JSON.stringify(spec)} role="img" aria-label={chart.title}></div>
+  <details class="chart-details">
+    <summary>Data table</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr>{columns.map((c) => <th>{c}</th>)}</tr></thead>
+        <tbody>
+          {chart.rows.map((row) => (
+            <tr>{columns.map((c) => <td>{String(row[c] ?? '')}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+
+<script>
+  import * as Plot from '@observablehq/plot';
+  import { formatValue } from '../lib/format.mjs';
+
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
+  const BAR_MAX = 24;
+
+  function tokens(el) {
+    const cs = getComputedStyle(el);
+    const get = (name) => cs.getPropertyValue(name).trim();
+    return {
+      ink: get('--ink'),
+      ink2: get('--ink-2'),
+      rule: get('--rule'),
+      baseline: get('--baseline'),
+      surface: get('--surface'),
+      mute: get('--mute-mark'),
+      accent: get('--accent'),
+      hanko: get('--hanko'),
+      font: get('--font-sans'),
+      series: Array.from({ length: 8 }, (_, i) => get(`--series-${i + 1}`)),
+    };
+  }
+
+  function tickFormatter(spec) {
+    return (v) => {
+      // Percent ticks stay whole ("2%") unless the step needs a decimal ("0.5%"); otherwise
+      // 0.5% steps would print as repeated "1%, 1%, 2%, 2%".
+      const decimals = spec.yFormat === 'percent' && Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? 1 : 0;
+      return formatValue(v, spec.yFormat === 'number' ? 'compact' : spec.yFormat, { currency: spec.currency, decimals });
+    };
+  }
+
+  function draw(el) {
+    const spec = JSON.parse(el.dataset.chart);
+    const t = tokens(el);
+    const { type, x, y, series, rows, horizontal, highlight, annotation } = spec;
+    const isDate = rows.length > 0 && ISO_DATE.test(String(rows[0][x]));
+    const data = rows.map((r) => ({ ...r, [x]: isDate ? new Date(r[x]) : r[x] }));
+    const width = Math.max(280, el.clientWidth);
+    const narrow = width < 520;
+    const names = series ? [...new Set(data.map((r) => r[series]))] : [];
+    // One series (or a highlighted bar) uses the calm accent; 2+ series use the validated palette in order.
+    const colors = series ? names.map((_, i) => t.series[i % 8]) : [t.accent];
+    const fmtTick = tickFormatter(spec);
+    const fmtValue = (v) => formatValue(v, spec.yFormat, { currency: spec.currency, decimals: spec.yFormat === 'percent' ? 1 : undefined });
+    const fmtX = (v) => (isDate ? v.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : String(v));
+
+    // Legend (always for 2+ series; none for a single series, the title names it)
+    const legend = el.parentElement.querySelector('.chart-legend');
+    legend.replaceChildren();
+    if (series && names.length > 1) {
+      const ul = document.createElement('ul');
+      ul.className = 'legend';
+      names.forEach((name, i) => {
+        const li = document.createElement('li');
+        const swatch = document.createElement('i');
+        swatch.style.background = colors[i];
+        li.append(swatch, document.createTextNode(String(name)));
+        ul.append(li);
+      });
+      legend.append(ul);
+    }
+
+    const base = {
+      width,
+      style: { background: 'transparent', color: t.ink2, fontFamily: t.font, fontSize: '12px', overflow: 'visible' },
+      color: series ? { domain: names, range: colors } : undefined,
+    };
+
+    if (type === 'bar') {
+      const n = data.length;
+      const labelWidth = horizontal ? Math.min(180, Math.max(...data.map((d) => String(d[x]).length)) * 7 + 12) : 0;
+      const band = horizontal ? (n * 30) : (width - 64) / n;
+      const inset = horizontal ? Math.max(0, (30 - BAR_MAX) / 2) : Math.max(0, (band - BAR_MAX) / 2);
+      const longest = Math.max(...data.map((d) => String(d[x]).length));
+      const rotate = !horizontal && band < longest * 7 + 8;
+      const fillFor = (d) => (highlight === null || d[x] === highlight ? t.accent : t.mute);
+      const radii = horizontal ? { rx2y1: 4, rx2y2: 4 } : { rx1y1: 4, rx2y1: 4 };
+      // Thin the bar along the band axis only (inset would also shorten it along the value axis).
+      const thin = horizontal ? { insetTop: inset, insetBottom: inset } : { insetLeft: inset, insetRight: inset };
+      const common = { fill: fillFor, ...thin, ...radii, tip: false };
+      const labelOpts = { text: (d) => fmtValue(d[y]), fill: t.ink, fontFamily: t.font, fontSize: 12, fontWeight: 600 };
+      const hoverTitle = (d) => `${fmtX(d[x])}: ${fmtValue(d[y])}`;
+
+      const plot = horizontal
+        ? Plot.plot({
+            ...base,
+            height: n * 30 + 36,
+            marginLeft: labelWidth,
+            marginRight: 56,
+            x: { grid: true, label: null, tickFormat: fmtTick },
+            y: { label: null, domain: data.map((d) => d[x]), tickSize: 0 },
+            marks: [
+              Plot.gridX({ stroke: t.rule, strokeOpacity: 1 }),
+              Plot.barX(data, { x: y, y: x, ...common }),
+              Plot.text(data, { x: y, y: x, ...labelOpts, textAnchor: 'start', dx: 6 }),
+              Plot.tip(data, Plot.pointerY({ x: y, y: x, title: hoverTitle, anchor: 'right' })),
+              Plot.ruleX([0], { stroke: t.baseline }),
+            ],
+          })
+        : Plot.plot({
+            ...base,
+            height: narrow ? 260 : 320,
+            marginLeft: 48,
+            marginTop: 24,
+            marginBottom: rotate ? 64 : 36,
+            x: { label: null, domain: data.map((d) => d[x]), tickSize: 0, tickRotate: rotate ? -35 : 0, padding: 0 },
+            y: { grid: true, label: null, tickFormat: fmtTick },
+            marks: [
+              Plot.gridY({ stroke: t.rule, strokeOpacity: 1 }),
+              Plot.barY(data, { x, y, ...common }),
+              n <= 12 ? Plot.text(data, { x, y, ...labelOpts, dy: -8, lineAnchor: 'bottom' }) : null,
+              Plot.tip(data, Plot.pointerX({ x, y, title: hoverTitle })),
+              Plot.ruleY([0], { stroke: t.baseline }),
+            ].filter(Boolean),
+          });
+      el.replaceChildren(plot);
+      return;
+    }
+
+    // ---- line ----
+    const perSeriesCount = series ? Math.max(...names.map((nm) => data.filter((d) => d[series] === nm).length)) : data.length;
+    const showAllDots = perSeriesCount <= 12;
+    const ends = series
+      ? names.map((nm) => data.filter((d) => d[series] === nm).at(-1))
+      : [data.at(-1)];
+    const annotated = annotation
+      ? data.find((d) => String(isDate ? d[x].toISOString().slice(0, 10) : d[x]) === String(annotation.x).slice(0, 10) || d[x] === annotation.x)
+      : null;
+    const strokeOpt = series ? { stroke: series } : { stroke: t.accent };
+    const fillOpt = series ? { fill: series } : { fill: t.accent };
+    const common = { x, y, ...strokeOpt };
+
+    function build(withLabels) {
+      return Plot.plot({
+        ...base,
+        height: narrow ? 260 : 320,
+        marginLeft: 48,
+        marginTop: 28,
+        marginBottom: 32,
+        marginRight: withLabels ? 84 : 20,
+        x: { label: null, tickSize: 0, ...(isDate ? { ticks: narrow ? 4 : 8 } : {}) },
+        y: { grid: true, label: null, tickFormat: fmtTick, zero: true },
+        marks: [
+          Plot.gridY({ stroke: t.rule, strokeOpacity: 1 }),
+          Plot.ruleY([0], { stroke: t.baseline }),
+          Plot.lineY(data, { ...common, strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' }),
+          Plot.dot(showAllDots ? data : ends, { ...common, ...fillOpt, r: 4, stroke: t.surface, strokeWidth: 2 }),
+          // end dots keep the series colour inside the ring
+          Plot.dot(showAllDots ? data : ends, { x, y, ...fillOpt, r: 3, stroke: 'none' }),
+          withLabels
+            ? Plot.text(ends, { x, y, text: (d) => String(d[series]), fill: t.ink, fontFamily: t.font, fontSize: 12, fontWeight: 600, textAnchor: 'start', dx: 10 })
+            : null,
+          annotated
+            ? Plot.dot([annotated], { x, y, r: 5, fill: t.hanko, stroke: t.surface, strokeWidth: 2 })
+            : null,
+          annotated
+            ? Plot.text([annotated], { x, y, text: () => annotation.text, fill: t.hanko, fontFamily: t.font, fontSize: 12, fontWeight: 600, dy: -16, lineAnchor: 'bottom' })
+            : null,
+          Plot.ruleX(data, Plot.pointerX({ x, stroke: t.baseline, strokeWidth: 1 })),
+          Plot.dot(data, Plot.pointerX({ x, y, ...fillOpt, r: 5, stroke: t.surface, strokeWidth: 2 })),
+          Plot.tip(data, Plot.pointerX({
+            x, y,
+            ...(series ? { stroke: series } : {}),
+            title: (d) => `${series ? d[series] + ' · ' : ''}${fmtX(d[x])}: ${fmtValue(d[y])}`,
+          })),
+        ].filter(Boolean),
+      });
+    }
+
+    let plot = build(false);
+    if (series && names.length <= 4) {
+      // Direct labels only if the end-points are far enough apart vertically to avoid collisions.
+      const ys = ends.map((d) => plot.scale('y').apply(d[y])).sort((a, b) => a - b);
+      const gaps = ys.slice(1).map((v, i) => v - ys[i]);
+      if (gaps.every((g) => g >= 16)) plot = build(true);
+    }
+    el.replaceChildren(plot);
+  }
+
+  const charts = [...document.querySelectorAll('[data-chart]')];
+  const observers = charts.map((el) => {
+    let lastWidth = 0;
+    const ro = new ResizeObserver(() => {
+      const w = Math.round(el.clientWidth);
+      if (w === lastWidth) return;
+      lastWidth = w;
+      draw(el);
+    });
+    ro.observe(el);
+    return ro;
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => charts.forEach(draw));
+  // The theme switch (ThemeToggle.astro) changes colours without a reload: redraw in the new ones.
+  window.addEventListener('themechange', () => charts.forEach(draw));
+  void observers;
+</script>

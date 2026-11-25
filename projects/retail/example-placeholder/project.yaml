@@ -1,0 +1,67 @@
+# PLACEHOLDER: fake numbers that exist only to prove the template -> website pipeline works.
+# Delete this folder when the first real retail project is added. It is hidden from the live site.
+title: "Example project (placeholder)"
+status: placeholder
+featured: true
+headline: "Placeholder headline: the one-sentence finding of the project goes here."
+summary: "Placeholder project with made-up numbers, used to test that the site builds from project.yaml."
+tools: [PostgreSQL, SQL, Python]
+
+dataset:
+  name: "None (invented numbers)"
+  source_url: "https://example.com"
+  license: "n/a"
+
+# Key numbers shown at the top of the project page.
+# Computed from the JSON files at build time (never typed in by hand).
+kpis:
+  - label: "Orders, latest month"
+    file: outputs/example_chart.json
+    column: orders
+    agg: last
+    format: number
+  - label: "Growth since first month"
+    file: outputs/example_chart.json
+    column: orders
+    agg: change_pct
+    format: percent
+    note: "first to last month"
+  - label: "Orders by payment method"
+    file: outputs/example_bars.json
+    column: orders
+    agg: sum
+    format: compact
+    note: "all methods"
+
+charts:
+  - id: example_chart
+    title: "Made-up monthly orders trend upward"
+    data: outputs/example_chart.json
+    type: line
+    x: month
+    y: orders
+    caption: "Fake data. Hover a point to read its value."
+    annotation: {x: "2025-04-01", text: "Fake dip"}
+  - id: example_series
+    title: "Made-up: returning customers grow faster than new ones"
+    data: outputs/example_series.json
+    type: line
+    x: month
+    y: orders
+    series: segment
+    caption: "Two series, each labelled at its end."
+  - id: example_bars
+    title: "Made-up orders by payment method"
+    data: outputs/example_bars.json
+    type: bar
+    x: method
+    y: orders
+    highlight: credit_card
+  - id: example_bars_ranked
+    title: "Made-up ranking, horizontal bars suit long category names"
+    data: outputs/example_bars.json
+    type: bar
+    x: method
+    y: orders
+    horizontal: true
+    highlight: credit_card

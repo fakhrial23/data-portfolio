@@ -1,0 +1,87 @@
+[
+ {
+  "cohort_month": "2017-01-01",
+  "repeat_rate_90d": 0.0385,
+  "customers": 753
+ },
+ {
+  "cohort_month": "2017-02-01",
+  "repeat_rate_90d": 0.0183,
+  "customers": 1690
+ },
+ {
+  "cohort_month": "2017-03-01",
+  "repeat_rate_90d": 0.0257,
+  "customers": 2571
+ },
+ {
+  "cohort_month": "2017-04-01",
+  "repeat_rate_90d": 0.0215,
+  "customers": 2326
+ },
+ {
+  "cohort_month": "2017-05-01",
+  "repeat_rate_90d": 0.0288,
+  "customers": 3541
+ },
+ {
+  "cohort_month": "2017-06-01",
+  "repeat_rate_90d": 0.0287,
+  "customers": 3102
+ },
+ {
+  "cohort_month": "2017-07-01",
+  "repeat_rate_90d": 0.0264,
+  "customers": 3823
+ },
+ {
+  "cohort_month": "2017-08-01",
+  "repeat_rate_90d": 0.0276,
+  "customers": 4130
+ },
+ {
+  "cohort_month": "2017-09-01",
+  "repeat_rate_90d": 0.0297,
+  "customers": 4076
+ },
+ {
+  "cohort_month": "2017-10-01",
+  "repeat_rate_90d": 0.0232,
+  "customers": 4392
+ },
+ {
+  "cohort_month": "2017-11-01",
+  "repeat_rate_90d": 0.0234,
+  "customers": 7189
+ },
+ {
+  "cohort_month": "2017-12-01",
+  "repeat_rate_90d": 0.0178,
+  "customers": 5437
+ },
+ {
+  "cohort_month": "2018-01-01",
+  "repeat_rate_90d": 0.022,
+  "customers": 6952
+ },
+ {
+  "cohort_month": "2018-02-01",
+  "repeat_rate_90d": 0.0299,
+  "customers": 6356
+ },
+ {
+  "cohort_month": "2018-03-01",
+  "repeat_rate_90d": 0.0198,
+  "customers": 6932
+ },
+ {
+  "cohort_month": "2018-04-01",
+  "repeat_rate_90d": 0.017,
+  "customers": 6698
+ },
+ {
+  "cohort_month": "2018-05-01",
+  "repeat_rate_90d": 0.0164,
+  "customers": 6521
+ }
+]
