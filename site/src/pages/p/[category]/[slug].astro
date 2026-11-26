@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Chart from '../../../components/Chart.astro';
 import KpiStrip from '../../../components/KpiStrip.astro';
+import Takeaways from '../../../components/Takeaways.astro';
 import { getProjects, url } from '../../../lib/site.mjs';
 import { titleCase } from '../../../lib/projects.mjs';
 
@@ -24,6 +25,7 @@ const runCommand = `uv run python -m shared.cli run ${category}/${slug}`;
   </p>
   <h1>{meta.title}</h1>
   <p class="lede">{meta.summary}</p>
+  <Takeaways takeaways={meta.takeaways} />
   <KpiStrip kpis={kpis} />
 
   <div class="project">

@@ -49,3 +49,18 @@ test('intro: the glance list has no aria-label (a dl has no role that announces 
   const intro = fs.readFileSync(new URL('../src/components/Intro.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(intro, /<dl[^>]*aria-label/);
 });
+
+test('project page: key takeaways sit above the charts and come from project.yaml', () => {
+  const page = fs.readFileSync(new URL('../src/pages/p/[category]/[slug].astro', import.meta.url), 'utf8');
+  assert.match(page, /<Takeaways\b/);
+  assert.ok(page.indexOf('<Takeaways') < page.indexOf('charts.map'), 'takeaways come before the charts');
+  const component = fs.readFileSync(new URL('../src/components/Takeaways.astro', import.meta.url), 'utf8');
+  assert.match(component, /class="takeaways"/);
+  assert.match(component, /Key takeaways/);
+});
+
+test('case study findings: each finding is a heading with its own short list', () => {
+  const css = fs.readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8');
+  assert.match(css, /\.prose h3\b/);
+  assert.match(css, /\.takeaways\b/);
+});

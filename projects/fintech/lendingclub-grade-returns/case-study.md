@@ -31,17 +31,41 @@ Decisions that change the numbers:
 - **Groups with fewer than 100 loans are not charted**, such as grade G at 36 months (21 loans).
 
 ## Findings
-**1. The promise was only partly collected, and most of the shortfall is defaults.** Per dollar funded, grade A promised 12.0% over the life of the loan and paid 7.1%; grade C promised 24.9% and paid 10.5%; grade G promised 52.7% and paid 15.1%. Across all loans, 22.3% promised and 10.1% paid. Of grade A's 4.9-point shortfall, 3.0 points are defaults and 1.9 are early repayment; of grade G's 37.6 points, 28.6 are defaults and 9.0 are early repayment. → *Why it matters:* the sticker rate on a risky grade overstates what the book earns, mainly because of charge-offs. → *What to do:* recommendation 1. Part of the rising promise is also term mix: 60-month loans are 3% of grade A and 68% of grade G, and they schedule more interest.
+Each finding: what we saw (with the numbers), why it matters, what to do, and any caveat.
 
-**2. Riskier grades earned more in cash, but only a fraction of the extra they promised.** Net cash return was 7.1% for A, 10.5% for C, 13.5% for E, 18.1% for F and 15.1% for G. From grade A to G the promise grew by 40.7 points and the return by 8.0, about 20 cents per extra promised dollar, while the default rate rose five-fold, from 6.0% to 30.8%. The rough annualised net return runs from 3.1% (A) to 6.2% (G) and is low for every grade (it ignores that balances fall as loans are repaid). → *Why it matters:* there is a risk premium in this data, but it is modest for the risk carried, and grades F and G rest on 387 and 133 loans, so I would not lean on the order between them. → *What to do:* recommendation 1.
+### 1. The promise was only partly collected, and most of the shortfall is defaults
+- **What we saw:** per dollar funded, grade A promised 12.0% over the life of the loan and paid 7.1%; grade C promised 24.9% and paid 10.5%; grade G promised 52.7% and paid 15.1%. Across all loans, 22.3% promised and 10.1% paid. Of grade A's 4.9-point shortfall, 3.0 points are defaults and 1.9 are early repayment; of grade G's 37.6 points, 28.6 are defaults and 9.0 are early repayment.
+- **Why it matters:** the sticker rate on a risky grade overstates what the book earns, mainly because of charge-offs.
+- **What to do:** recommendation 1.
+- **Caveat:** part of the rising promise is term mix: 60-month loans are 3% of grade A and 68% of grade G, and they schedule more interest.
 
-**3. A default is a slow loss, not a total one.** 12.6% of loans (2,966 of 23,588) were charged off. A charged-off loan still returned 57 cents per dollar funded (a net loss of 43%), while a repaid loan earned 17.8%. And defaults arrive late: 64% of charged-off loans made a payment after month 12, and only 4.8% stopped within the first three months. → *Why it matters:* a vintage's default count looks good for a year before the damage shows, so monitoring on charge-offs alone is slow. → *What to do:* recommendation 3.
+### 2. Riskier grades earned more in cash, but only a fraction of the extra they promised
+- **What we saw:** net cash return was 7.1% for A, 10.5% for C, 13.5% for E, 18.1% for F and 15.1% for G. From grade A to G the promise grew by 40.7 points and the return by 8.0, about 20 cents per extra promised dollar, while the default rate rose five-fold, from 6.0% to 30.8%.
+- **Why it matters:** there is a risk premium in this data, but it is modest for the risk carried.
+- **What to do:** recommendation 1.
+- **Caveat:** grades F and G rest on 387 and 133 loans, so I would not lean on the order between them. The rough annualised net return runs from 3.1% (A) to 6.2% (G) and is low for every grade, because it ignores that balances fall as loans are repaid.
 
-**4. Long loans default more, in every grade where they can be compared.** For loans issued January 2010 to March 2011, 9.8% of 36-month loans (7,782) and 21.1% of 60-month loans (3,206) were charged off. Inside the same grade the gap is smaller, 1.4 to 1.7 times: A 4.5% against 6.4%, B 9.6% against 16.2%, C 12.8% against 21.3%, D 16.4% against 23.0%, E 17.9% against 27.7%. (For F and G there are too few 36-month loans to compare.) The 60-month loan's simple return looks higher in every one of these grades, but that only says it had more time to earn, not that it paid better per year. → *Why it matters:* the long loan carries a clearly higher default rate, and it is most of the riskiest grades (49% of grade E, 61% of F, 68% of G). → *What to do:* recommendation 2.
+### 3. A default is a slow loss, not a total one
+- **What we saw:** 12.6% of loans (2,966 of 23,588) were charged off. A charged-off loan still returned 57 cents per dollar funded (a net loss of 43%), while a repaid loan earned 17.8%. And defaults arrive late: 64% of charged-off loans made a payment after month 12, and only 4.8% stopped within the first three months.
+- **Why it matters:** a vintage's default count looks good for a year before the damage shows, so monitoring on charge-offs alone is slow.
+- **What to do:** recommendation 3.
 
-**5. Among 36-month loans, 2007-2008 was the worst vintage and 2010-2011 are flat.** Net cash return by issue year: 3.4% for 2007-2008 (17.0% charged off), 7.8% for 2009 (13.2%), 9.8% for 2010 (9.9%) and 9.3% for 2011 (10.6%). I use 36-month loans only here because they have all finished, unlike 60-month loans issued after March 2011. Had I included those cut-off loans, 2011 would have looked sharply worse (15.9% charged off against 12.8% for 2010), which is the data's limit, not a change in lending. → *Why it matters:* the crisis years were the problem and later vintages settled near 10%, but I cannot say from this file how the late-2011 60-month loans ended. → *What to do:* recommendation 3.
+### 4. Long loans default more, in every grade where they can be compared
+- **What we saw:** for loans issued January 2010 to March 2011, 9.8% of 36-month loans (7,782) and 21.1% of 60-month loans (3,206) were charged off. Inside the same grade the gap is 1.4 to 1.7 times: A 4.5% against 6.4%, B 9.6% against 16.2%, C 12.8% against 21.3%, D 16.4% against 23.0%, E 17.9% against 27.7%.
+- **Why it matters:** the long loan carries a clearly higher default rate, and it is most of the riskiest grades (49% of grade E, 61% of F, 68% of G).
+- **What to do:** recommendation 2.
+- **Caveat:** for F and G there are too few 36-month loans to compare. The 60-month loan's simple return looks higher in every grade compared, but that only says it had more time to earn, not that it paid better per year.
 
-**6. Purpose spreads the returns.** Credit-card refinancing earned the most (11.9%, 3,221 loans); debt consolidation, 45% of all loans (10,716), earned 10.9%; medical earned 7.4% (448 loans). Small business earned the least: 2.7% on 1,004 loans and $11.8M funded, with 23.3% charged off. → *Why it matters:* a weak purpose is hidden inside a grade-level view. → *What to do:* recommendation 4.
+### 5. Among 36-month loans, 2007-2008 was the worst vintage and 2010-2011 are flat
+- **What we saw:** net cash return by issue year was 3.4% for 2007-2008 (17.0% charged off), 7.8% for 2009 (13.2%), 9.8% for 2010 (9.9%) and 9.3% for 2011 (10.6%).
+- **Why it matters:** the crisis years were the problem, and later vintages settled near 10%.
+- **What to do:** recommendation 3.
+- **Caveat:** I use 36-month loans only because they have all finished, unlike 60-month loans issued after March 2011. Including those cut-off loans would have made 2011 look sharply worse (15.9% charged off against 12.8% for 2010), which is the data's limit, not a change in lending. I cannot say from this file how the late-2011 60-month loans ended.
+
+### 6. Purpose spreads the returns
+- **What we saw:** credit-card refinancing earned the most (11.9%, 3,221 loans); debt consolidation, 45% of all loans (10,716), earned 10.9%; medical earned 7.4% (448 loans). Small business earned the least: 2.7% on 1,004 loans and $11.8M funded, with 23.3% charged off.
+- **Why it matters:** a weak purpose is hidden inside a grade-level view.
+- **What to do:** recommendation 4.
 
 ## Recommendations
 1. **Judge risk grades on cash collected, and split the shortfall.** For each grade, track the net cash return and how much of the gap to the promise is defaults versus early repayment, and set rates so the collected return, not the promised one, clears the cost of funds. Do not use "share of the promise collected" (60% for A, 42% for C, 29% for G here) as a performance target: it counts early repayment as a loss. Expected impact: it stops a grade looking attractive only because of its sticker rate; on this book the cash return ran from 7% to 18% across grades against promises of 12% to 53%. Measure: net cash return and lost-to-default share per grade, per quarter of issue.

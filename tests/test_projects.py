@@ -237,3 +237,55 @@ def test_kpi_currency_code_must_be_three_capital_letters(tmp_path):
         + " format: currency, currency: rp}\n"
     )
     assert any("currency" in p and "3-letter" in p for p in problems_for(tmp_path, kpi))
+
+
+def _with_cards(first: str, second: str) -> str:
+    return VALID_YAML.replace(
+        "charts:\n  - {id: a, title: A, data: outputs/a.json, type: line, x: m, y: v}",
+        "charts:\n"
+        f"  - {{id: a, title: A, data: outputs/a.json, type: line, x: m, y: v{first}}}\n"
+        f"  - {{id: b, title: B, data: outputs/b.json, type: bar, x: m, y: v{second}}}",
+    )
+
+
+def test_card_chart_flag_must_be_a_boolean(tmp_path):
+    make_project(tmp_path, yaml_text=_with_cards("", ", card: yes please"))
+    (project,) = projects.discover(tmp_path)
+    assert any("card must be true or false" in p for p in projects.validate(project))
+
+
+def test_only_one_chart_can_be_the_card_preview(tmp_path):
+    make_project(tmp_path, yaml_text=_with_cards(", card: true", ", card: true"))
+    (project,) = projects.discover(tmp_path)
+    assert any("only one chart can have card: true" in p for p in projects.validate(project))
+
+
+def test_one_card_chart_is_valid(tmp_path):
+    make_project(tmp_path, yaml_text=_with_cards("", ", card: true"))
+    (project,) = projects.discover(tmp_path)
+    assert projects.validate(project) == []
+
+
+def _with_takeaways(block: str) -> str:
+    return VALID_YAML + block
+
+
+def test_takeaways_must_be_one_to_three_short_strings(tmp_path):
+    bad_blocks = {
+        "not a list": 'takeaways: "one sentence"\n',
+        "empty list": "takeaways: []\n",
+        "too many": "takeaways: [a, b, c, d]\n",
+        "blank item": 'takeaways: ["fine", "  "]\n',
+        "too long": "takeaways: [" + '"' + "x" * 241 + '"' + "]\n",
+    }
+    for name, block in bad_blocks.items():
+        folder = tmp_path / name.replace(" ", "-")
+        make_project(folder, yaml_text=_with_takeaways(block))
+        (project,) = projects.discover(folder)
+        assert any("takeaways" in p for p in projects.validate(project)), name
+
+
+def test_valid_takeaways_pass(tmp_path):
+    make_project(tmp_path, yaml_text=_with_takeaways('takeaways: ["First point.", "Second."]\n'))
+    (project,) = projects.discover(tmp_path)
+    assert projects.validate(project) == []

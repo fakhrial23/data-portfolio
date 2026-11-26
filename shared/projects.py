@@ -125,11 +125,14 @@ def validate(project: Project) -> list[str]:
         elif status == "published" and data_path and not (project.path / data_path).is_file():
             problems.append(f"{label}.data file '{data_path}' does not exist")
         problems += _validate_chart_extras(chart, label)
+    if sum(1 for c in charts if isinstance(c, dict) and c.get("card") is True) > 1:
+        problems.append("only one chart can have card: true (it is the preview on the home card)")
 
     problems += _validate_kpis(project, status)
 
     if "featured" in meta and not isinstance(meta["featured"], bool):
         problems.append("'featured' must be true or false")
+    problems += _validate_takeaways(meta.get("takeaways"))
     if meta.get("featured") is True:
         if not str(meta.get("headline", "")).strip():
             problems.append(
@@ -148,8 +151,24 @@ def validate(project: Project) -> list[str]:
     return problems
 
 
+def _validate_takeaways(takeaways) -> list[str]:
+    """Optional `takeaways`: 1-3 short sentences shown above the charts."""
+    if takeaways is None:
+        return []
+    if not isinstance(takeaways, list) or not 1 <= len(takeaways) <= 3:
+        return ["takeaways must be a list of 1 to 3 short sentences"]
+    problems = []
+    for i, item in enumerate(takeaways):
+        text = str(item).strip() if isinstance(item, str) else ""
+        if not text:
+            problems.append(f"takeaways[{i}] must be a non-empty sentence")
+        elif len(text) > 240:
+            problems.append(f"takeaways[{i}] is {len(text)} characters; keep it under 240")
+    return problems
+
+
 def _validate_chart_extras(chart: dict, label: str) -> list[str]:
-    """Optional chart keys: series, y_format, y_label, highlight, annotation."""
+    """Optional chart keys: series, y_format, y_label, highlight, annotation, card."""
     problems: list[str] = []
     if "series" in chart and not str(chart["series"]).strip():
         problems.append(f"{label}.series must be a column name")
@@ -165,6 +184,8 @@ def _validate_chart_extras(chart: dict, label: str) -> list[str]:
             problems.append(
                 f"{label}.currency must be a 3-letter code such as BRL or IDR, not '{code}'"
             )
+    if "card" in chart and not isinstance(chart["card"], bool):
+        problems.append(f"{label}.card must be true or false")
     if "horizontal" in chart and not isinstance(chart["horizontal"], bool):
         problems.append(f"{label}.horizontal must be true or false")
     if chart.get("horizontal") is True and chart.get("type") != "bar":

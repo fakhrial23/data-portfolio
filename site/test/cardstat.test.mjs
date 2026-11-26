@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardStat } from '../src/lib/cardstat.mjs';
+import { cardStat, pickCardChart } from '../src/lib/cardstat.mjs';
 
 const months = ['2025-01-01', '2025-02-01', '2025-03-01', '2025-04-01', '2025-05-01', '2025-06-01'];
 const line = (rows, extra = {}) => ({ type: 'line', x: 'month', y: 'orders', rows, ...extra });
@@ -148,4 +148,13 @@ test('a currency format without a valid currency code never throws and gives no 
   assert.equal(cardStat(bars(rows, { y_format: 'currency', currency: 'Rp' })), null);
   assert.equal(cardStat(bars(rows, { y_format: 'currency' })), null);
   assert.ok(cardStat(bars(rows, { y_format: 'currency', currency: 'IDR' })));
+});
+
+test('pickCardChart: the chart marked card wins, otherwise the first chart', () => {
+  const a = { id: 'a', type: 'line' };
+  const b = { id: 'b', type: 'bar', card: true };
+  assert.equal(pickCardChart([a, b]), b);
+  assert.equal(pickCardChart([a, { id: 'c', type: 'bar' }]), a);
+  assert.equal(pickCardChart([]), undefined);
+  assert.equal(pickCardChart(undefined), undefined);
 });

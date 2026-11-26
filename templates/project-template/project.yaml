@@ -14,6 +14,9 @@ dataset:
   source_url: ""       # where anyone can download it
   license: ""          # e.g. "CC BY-NC-SA 4.0"; check before using a dataset
 
+# takeaways:          # optional: 1 to 3 plain sentences shown above the charts (the answer before the detail)
+#   - "State the finding with a number, e.g. 'Only 3% of customers ever buy twice.'"
+
 # Key numbers (max 4) shown at the top of the project page. They are computed from the
 # JSON files at build time, never typed in. agg: first | last | sum | max | min | mean | change_pct (last/first - 1).
 # format: number | percent (value is a ratio, 0.034 -> 3.4%) | compact | currency (needs currency: BRL).
@@ -36,3 +39,4 @@ charts:
     # annotation: {x: "2025-04-01", text: "Promo ended"}   # label one point on a line chart
     # highlight: credit_card     # bar charts: accent this x value, grey out the rest
     # horizontal: true           # bar charts: ranked bars, good for long category names
+    # card: true                 # use this chart as the preview on the home card (default: the first chart); one per project

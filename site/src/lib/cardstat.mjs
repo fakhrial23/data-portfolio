@@ -80,3 +80,12 @@ export function cardStat(chart) {
   const label = labelX(leader.x);
   return { value, note: label ? `${prefix}${label} leads` : '' };
 }
+
+/**
+ * The chart a project card previews: the one marked `card: true` in project.yaml, otherwise the
+ * first chart. Lets a project show its clearest chart on the card without reordering the page.
+ */
+export function pickCardChart(charts) {
+  if (!charts || charts.length === 0) return undefined;
+  return charts.find((chart) => chart.card === true) ?? charts[0];
+}

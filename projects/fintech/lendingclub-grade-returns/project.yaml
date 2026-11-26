@@ -7,6 +7,12 @@ status: draft          # do NOT publish before the Kaggle competition data rules
 summary: "Do the higher rates on riskier loan grades pay for their extra losses? Only partly: on 23,588 finished LendingClub loans (US, 2007-2011), grade A collected 60% of its promised return and grade G 29%, mostly because of defaults, so the cash premium for taking risk was real but modest."
 tools: [PostgreSQL, SQL, Python]
 
+# Shown above the charts so the answer comes before the detail (1 to 3 sentences, plain text).
+takeaways:
+  - "Riskier grades promise far more than they pay: grade G promised 52.7% over the life of the loan and paid 15.1%, grade A promised 12.0% and paid 7.1%. Most of the shortfall is defaults."
+  - "Risk was rewarded, but modestly: from grade A to G the promise rose 40.7 points and the cash return 8.0, while the default rate rose five-fold (6.0% to 30.8%)."
+  - "Two watch-points: 60-month loans default 1.4 to 1.7 times as often as 36-month loans in the same grade, and 64% of charged-off loans paid beyond month 12, so charge-offs show up late."
+
 dataset:
   name: "LendingClub loans, Kaggle competition loan-default-pred (loan_train.csv)"
   source_url: "https://www.kaggle.com/competitions/loan-default-pred"
@@ -36,6 +42,7 @@ charts:
     x: bucket
     y: share
     y_format: percent
+    card: true          # this chart is the preview on the home card (the first chart's first series would read +40.7 pp)
     caption: "Share of charged-off loans by months from issue to the last payment received."
 
   - id: default_by_grade_and_term

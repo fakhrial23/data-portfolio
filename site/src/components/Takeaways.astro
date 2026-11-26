@@ -1,0 +1,13 @@
+---
+// Up to three short sentences from project.yaml `takeaways`, shown above the charts so a reader
+// gets the answer before the detail. Plain text only (never HTML).
+const { takeaways = [] } = Astro.props;
+---
+{takeaways.length > 0 && (
+  <section class="takeaways" aria-labelledby="takeaways-title">
+    <h2 id="takeaways-title">Key takeaways</h2>
+    <ol>
+      {takeaways.map((item) => <li>{item}</li>)}
+    </ol>
+  </section>
+)}

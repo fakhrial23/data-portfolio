@@ -1,18 +1,18 @@
 ---
 // One project in the library: the whole card is a link to the case study.
-// The preview is the project's first chart, drawn from its own output JSON (see MiniChart.astro),
+// The preview is the chart marked `card: true` (else the first chart), drawn from its own output JSON (see MiniChart.astro),
 // with one number computed from the same rows (see cardstat.mjs) and the chart's takeaway title.
 import MiniChart from './MiniChart.astro';
 import { url } from '../lib/site.mjs';
 import { titleCase } from '../lib/projects.mjs';
-import { cardStat } from '../lib/cardstat.mjs';
+import { cardStat, pickCardChart } from '../lib/cardstat.mjs';
 import { cardSummary } from '../lib/home.mjs';
 
 const { project } = Astro.props;
 const { meta, category, slug, status, featured, charts } = project;
 const tools = meta.tools ?? [];
 const titleId = `project-${category}-${slug}-title`;
-const chart = charts[0];
+const chart = pickCardChart(charts);
 const stat = chart ? cardStat(chart) : null;
 ---
 <li>
