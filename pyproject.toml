@@ -8,7 +8,6 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
-    "scikit-learn>=1.5",
 ]
 
 [dependency-groups]

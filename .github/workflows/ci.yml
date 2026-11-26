@@ -1,0 +1,36 @@
+name: CI
+
+# Checks that need no database: lint, formatting and the Python tests. Tests that need a database
+# or the downloaded raw data skip themselves when DATABASE_URL / data/raw are missing. The site's
+# own tests run in deploy.yml.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+      - name: Lint
+        run: uv run --frozen ruff check .
+      - name: Format check
+        run: uv run --frozen ruff format --check .
+      - name: Tests
+        run: uv run --frozen pytest -q
+      - name: Projects are valid
+        run: uv run --frozen python -m shared.cli check

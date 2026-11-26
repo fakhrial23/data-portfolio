@@ -1,0 +1,7 @@
+# Keep line endings the same on every machine (this repo is edited on Windows and built on Linux).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

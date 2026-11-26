@@ -42,3 +42,9 @@ Tests: `uv run pytest` (database tests are skipped when `DATABASE_URL` is not se
 - `AGENTS.md`, `CONTEXT.md`: guidance for AI assistants and shared definitions
 
 All data is public and credited to its source in each project's `project.yaml`.
+
+## Checks
+Every push and pull request runs `ruff` and the Python tests (`.github/workflows/ci.yml`); the site's tests and the deploy run in `deploy.yml`. Tests that need a database or the downloaded raw data skip themselves when those are not available.
+
+## License
+The code is MIT licensed (see `LICENSE`). The datasets are not mine: each project's analysis and outputs stay subject to the licence of its dataset, which is stated in that project's `project.yaml` (for example CC BY-NC-SA 4.0 for Olist).

@@ -67,7 +67,6 @@ Look: minimal, clean, Japanese-calm. Left sidebar (Home, one link per category, 
 - `python/checks.py` returns a `shared.quality.Checks`; `shared.cli run` writes the check count to `outputs/quality.json` (only when all pass, no timestamp) and the site shows "N checks passed". A failing run deletes the stale file.
 - Personal details and the introduction (`name`, `role`, `headline`, `skills`, `bio`, `linkedin`, `github`, `email`) live in `site/src/data/profile.json`; leave a field empty to hide it (the LinkedIn/GitHub/Email buttons only appear when filled). Page copy is English by default (owner's instruction).
 - Every number in a case study must come from an `outputs/*.json` or a query in the project; re-check after re-running.
-- `projects/retail/example-placeholder` is fake data used to test the pipeline. Delete it once a real retail project exists.
 
 ## Before calling work done
 Run ruff + pytest + `shared.cli check`; for site changes run `npm run build`. State what was actually run and what was not (for example DB steps that need `.env`).

@@ -29,4 +29,5 @@ Business question, who decides what, dataset + license, grain of the main fact t
 - [ ] Source and license stated; no row-level personal data in `outputs/`
 - [ ] Site shows it correctly on desktop, phone width (390px) and dark mode (`cd site && npm run dev`; restart it after adding a folder)
 - [ ] `outputs/quality.json` exists and shows the number of checks that passed
-- [ ] `status: published` set last, then delete `projects/retail/example-placeholder` if this is the first real project
+- [ ] The dataset's licence/rules allow a public portfolio (read them; record the licence in `project.yaml`)
+- [ ] `status: published` set last
