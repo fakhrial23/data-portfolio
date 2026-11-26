@@ -1,0 +1,72 @@
+[
+ {
+  "grade": "A",
+  "measure": "Promised",
+  "value": 0.1199
+ },
+ {
+  "grade": "A",
+  "measure": "Net cash return",
+  "value": 0.0714
+ },
+ {
+  "grade": "B",
+  "measure": "Promised",
+  "value": 0.1944
+ },
+ {
+  "grade": "B",
+  "measure": "Net cash return",
+  "value": 0.097
+ },
+ {
+  "grade": "C",
+  "measure": "Promised",
+  "value": 0.2489
+ },
+ {
+  "grade": "C",
+  "measure": "Net cash return",
+  "value": 0.1054
+ },
+ {
+  "grade": "D",
+  "measure": "Promised",
+  "value": 0.297
+ },
+ {
+  "grade": "D",
+  "measure": "Net cash return",
+  "value": 0.124
+ },
+ {
+  "grade": "E",
+  "measure": "Promised",
+  "value": 0.389
+ },
+ {
+  "grade": "E",
+  "measure": "Net cash return",
+  "value": 0.1347
+ },
+ {
+  "grade": "F",
+  "measure": "Promised",
+  "value": 0.4618
+ },
+ {
+  "grade": "F",
+  "measure": "Net cash return",
+  "value": 0.1813
+ },
+ {
+  "grade": "G",
+  "measure": "Promised",
+  "value": 0.5273
+ },
+ {
+  "grade": "G",
+  "measure": "Net cash return",
+  "value": 0.1514
+ }
+]

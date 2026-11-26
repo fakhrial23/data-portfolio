@@ -1,0 +1,68 @@
+[
+ {
+  "grade": "A",
+  "term": "36 months",
+  "default_rate": 0.0454,
+  "loans": 2533
+ },
+ {
+  "grade": "A",
+  "term": "60 months",
+  "default_rate": 0.0637,
+  "loans": 204
+ },
+ {
+  "grade": "B",
+  "term": "36 months",
+  "default_rate": 0.096,
+  "loans": 2520
+ },
+ {
+  "grade": "B",
+  "term": "60 months",
+  "default_rate": 0.162,
+  "loans": 852
+ },
+ {
+  "grade": "C",
+  "term": "36 months",
+  "default_rate": 0.128,
+  "loans": 1531
+ },
+ {
+  "grade": "C",
+  "term": "60 months",
+  "default_rate": 0.2133,
+  "loans": 661
+ },
+ {
+  "grade": "D",
+  "term": "36 months",
+  "default_rate": 0.1644,
+  "loans": 870
+ },
+ {
+  "grade": "D",
+  "term": "60 months",
+  "default_rate": 0.2301,
+  "loans": 591
+ },
+ {
+  "grade": "E",
+  "term": "36 months",
+  "default_rate": 0.1789,
+  "loans": 246
+ },
+ {
+  "grade": "E",
+  "term": "60 months",
+  "default_rate": 0.2772,
+  "loans": 570
+ },
+ {
+  "grade": "F",
+  "term": "60 months",
+  "default_rate": 0.2743,
+  "loans": 237
+ }
+]

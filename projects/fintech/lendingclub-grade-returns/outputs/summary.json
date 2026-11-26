@@ -1,0 +1,10 @@
+[
+ {
+  "loans": 23588,
+  "funded_total": 232906275.0,
+  "net_return": 0.101,
+  "gross_return": 0.102,
+  "default_rate": 0.1257,
+  "approx_annualised_net_return": 0.0425
+ }
+]

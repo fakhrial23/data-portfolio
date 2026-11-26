@@ -1,0 +1,27 @@
+[
+ {
+  "bucket": "0-3 months",
+  "share": 0.0482,
+  "defaulted_loans": 143
+ },
+ {
+  "bucket": "4-6 months",
+  "share": 0.091,
+  "defaulted_loans": 270
+ },
+ {
+  "bucket": "7-12 months",
+  "share": 0.208,
+  "defaulted_loans": 617
+ },
+ {
+  "bucket": "13+ months",
+  "share": 0.6392,
+  "defaulted_loans": 1896
+ },
+ {
+  "bucket": "Never paid",
+  "share": 0.0135,
+  "defaulted_loans": 40
+ }
+]

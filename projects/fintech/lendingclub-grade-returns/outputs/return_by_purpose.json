@@ -1,0 +1,52 @@
+[
+ {
+  "purpose": "credit card",
+  "net_return": 0.1194,
+  "loans": 3221
+ },
+ {
+  "purpose": "debt consolidation",
+  "net_return": 0.1087,
+  "loans": 10716
+ },
+ {
+  "purpose": "car",
+  "net_return": 0.1083,
+  "loans": 917
+ },
+ {
+  "purpose": "moving",
+  "net_return": 0.1017,
+  "loans": 374
+ },
+ {
+  "purpose": "home improvement",
+  "net_return": 0.0959,
+  "loans": 1753
+ },
+ {
+  "purpose": "wedding",
+  "net_return": 0.0942,
+  "loans": 586
+ },
+ {
+  "purpose": "major purchase",
+  "net_return": 0.0938,
+  "loans": 1383
+ },
+ {
+  "purpose": "other",
+  "net_return": 0.0821,
+  "loans": 2437
+ },
+ {
+  "purpose": "medical",
+  "net_return": 0.074,
+  "loans": 448
+ },
+ {
+  "purpose": "small business",
+  "net_return": 0.0272,
+  "loans": 1004
+ }
+]

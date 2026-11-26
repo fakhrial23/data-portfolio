@@ -1,0 +1,69 @@
+# Metadata for one portfolio project. The website is generated from this file.
+# Category comes from the parent folder (projects/<category>/<slug>/), so it is not repeated here.
+# The Postgres schema is derived as <category>_<slug> with "-" replaced by "_".
+
+title: "LendingClub: does the rate pay for the risk?"
+status: draft          # do NOT publish before the Kaggle competition data rules have been read
+summary: "Do the higher rates on riskier loan grades pay for their extra losses? Only partly: on 23,588 finished LendingClub loans (US, 2007-2011), grade A collected 60% of its promised return and grade G 29%, mostly because of defaults, so the cash premium for taking risk was real but modest."
+tools: [PostgreSQL, SQL, Python]
+
+dataset:
+  name: "LendingClub loans, Kaggle competition loan-default-pred (loan_train.csv)"
+  source_url: "https://www.kaggle.com/competitions/loan-default-pred"
+  license: "Kaggle competition data rules (to be read before publishing)"
+
+kpis:
+  - {label: "Finished loans analysed", file: outputs/summary.json, column: loans, agg: last, format: number, note: "Issued 2007-2011, US; 3,415 cut-off 60-month loans left out"}
+  - {label: "Share charged off", file: outputs/summary.json, column: default_rate, agg: last, format: percent}
+  - {label: "Net cash return", file: outputs/summary.json, column: net_return, agg: last, format: percent, note: "Whole life of the loan, after collection fees, not annualised"}
+  - {label: "Approx. annualised net return", file: outputs/summary.json, column: approx_annualised_net_return, agg: last, format: percent, note: "Rough and low: ignores that balances fall as loans are repaid"}
+
+charts:
+  - id: grade_promised_vs_realised
+    title: "Riskier grades promise far more than they pay, and most of the shortfall is defaults"
+    data: outputs/grade_promised_vs_realised.json
+    type: line
+    x: grade
+    y: value
+    series: measure
+    y_format: percent
+    caption: "Over the whole life of the loan, per dollar funded. Promised = scheduled instalments over funded amount; net cash return = cash received minus collection fees. The gap is defaults plus interest not paid because loans were repaid early. Simple, not annualised."
+
+  - id: default_timing
+    title: "Defaults arrive late: 64% of charged-off loans paid beyond month 12"
+    data: outputs/default_timing.json
+    type: bar
+    x: bucket
+    y: share
+    y_format: percent
+    caption: "Share of charged-off loans by months from issue to the last payment received."
+
+  - id: default_by_grade_and_term
+    title: "In every grade where both can be compared, 60-month loans default more often than 36-month loans"
+    data: outputs/default_by_grade_and_term.json
+    type: line
+    x: grade
+    y: default_rate
+    series: term
+    y_format: percent
+    caption: "Share charged off, loans issued January 2010 to March 2011 (60-month loans start in 2010; later ones are cut off by the end of the file). Groups under 100 loans are left out."
+
+  - id: return_by_vintage
+    title: "Among 36-month loans, 2007-08 was the worst vintage and 2010-2011 are flat"
+    data: outputs/return_by_vintage.json
+    type: line
+    x: vintage
+    y: value
+    series: measure
+    y_format: percent
+    caption: "36-month loans only: they have all finished, unlike 60-month loans issued after March 2011. 2007 and 2008 are combined (only 185 loans in 2007)."
+
+  - id: return_by_purpose
+    title: "Small business earned the least (2.7%), credit card the most (11.9%)"
+    data: outputs/return_by_purpose.json
+    type: bar
+    x: purpose
+    y: net_return
+    horizontal: true
+    y_format: percent
+    caption: "Net cash return over the whole life of the loan. Purposes with at least 300 loans."

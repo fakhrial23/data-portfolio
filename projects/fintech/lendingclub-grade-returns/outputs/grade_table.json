@@ -1,0 +1,93 @@
+[
+ {
+  "grade": "A",
+  "loans": 6996,
+  "default_rate": 0.0605,
+  "avg_rate": 0.0737,
+  "promised_return": 0.1199,
+  "lost_to_default": 0.0299,
+  "forgone_early_payoff": 0.0185,
+  "gross_return": 0.0718,
+  "net_return": 0.0714,
+  "approx_annualised_net_return": 0.0312,
+  "avg_months_to_last_payment": 27.5
+ },
+ {
+  "grade": "B",
+  "loans": 7415,
+  "default_rate": 0.1127,
+  "avg_rate": 0.1099,
+  "promised_return": 0.1944,
+  "lost_to_default": 0.0683,
+  "forgone_early_payoff": 0.0291,
+  "gross_return": 0.0974,
+  "net_return": 0.097,
+  "approx_annualised_net_return": 0.0412,
+  "avg_months_to_last_payment": 28.3
+ },
+ {
+  "grade": "C",
+  "loans": 4643,
+  "default_rate": 0.1605,
+  "avg_rate": 0.1344,
+  "promised_return": 0.2489,
+  "lost_to_default": 0.1091,
+  "forgone_early_payoff": 0.0345,
+  "gross_return": 0.1068,
+  "net_return": 0.1054,
+  "approx_annualised_net_return": 0.0443,
+  "avg_months_to_last_payment": 28.6
+ },
+ {
+  "grade": "D",
+  "loans": 2838,
+  "default_rate": 0.192,
+  "avg_rate": 0.154,
+  "promised_return": 0.297,
+  "lost_to_default": 0.1315,
+  "forgone_early_payoff": 0.0416,
+  "gross_return": 0.1259,
+  "net_return": 0.124,
+  "approx_annualised_net_return": 0.0516,
+  "avg_months_to_last_payment": 28.8
+ },
+ {
+  "grade": "E",
+  "loans": 1176,
+  "default_rate": 0.2372,
+  "avg_rate": 0.1696,
+  "promised_return": 0.389,
+  "lost_to_default": 0.1938,
+  "forgone_early_payoff": 0.0605,
+  "gross_return": 0.1361,
+  "net_return": 0.1347,
+  "approx_annualised_net_return": 0.0524,
+  "avg_months_to_last_payment": 30.8
+ },
+ {
+  "grade": "F",
+  "loans": 387,
+  "default_rate": 0.2506,
+  "avg_rate": 0.1865,
+  "promised_return": 0.4618,
+  "lost_to_default": 0.2126,
+  "forgone_early_payoff": 0.0679,
+  "gross_return": 0.1836,
+  "net_return": 0.1813,
+  "approx_annualised_net_return": 0.0664,
+  "avg_months_to_last_payment": 32.8
+ },
+ {
+  "grade": "G",
+  "loans": 133,
+  "default_rate": 0.3083,
+  "avg_rate": 0.2048,
+  "promised_return": 0.5273,
+  "lost_to_default": 0.2861,
+  "forgone_early_payoff": 0.0898,
+  "gross_return": 0.156,
+  "net_return": 0.1514,
+  "approx_annualised_net_return": 0.0621,
+  "avg_months_to_last_payment": 29.2
+ }
+]

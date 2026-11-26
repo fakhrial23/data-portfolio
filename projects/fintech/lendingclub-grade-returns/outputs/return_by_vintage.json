@@ -1,0 +1,50 @@
+[
+ {
+  "vintage": "2007-2008 loans",
+  "measure": "Net cash return",
+  "value": 0.0342,
+  "loans": 1276
+ },
+ {
+  "vintage": "2007-2008 loans",
+  "measure": "Default rate",
+  "value": 0.1701,
+  "loans": 1276
+ },
+ {
+  "vintage": "2009 loans",
+  "measure": "Net cash return",
+  "value": 0.0778,
+  "loans": 3283
+ },
+ {
+  "vintage": "2009 loans",
+  "measure": "Default rate",
+  "value": 0.1319,
+  "loans": 3283
+ },
+ {
+  "vintage": "2010 loans",
+  "measure": "Net cash return",
+  "value": 0.0984,
+  "loans": 5902
+ },
+ {
+  "vintage": "2010 loans",
+  "measure": "Default rate",
+  "value": 0.0989,
+  "loans": 5902
+ },
+ {
+  "vintage": "2011 loans",
+  "measure": "Net cash return",
+  "value": 0.0928,
+  "loans": 9921
+ },
+ {
+  "vintage": "2011 loans",
+  "measure": "Default rate",
+  "value": 0.1064,
+  "loans": 9921
+ }
+]
