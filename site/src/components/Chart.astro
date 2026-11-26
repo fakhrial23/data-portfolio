@@ -43,6 +43,7 @@ const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
 <script>
   import * as Plot from '@observablehq/plot';
   import { formatValue } from '../lib/format.mjs';
+  import { canShowEndLabels, endLabelMargin, wrapLabel } from '../lib/chartlabels.mjs';
 
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
   const BAR_MAX = 24;
@@ -113,10 +114,17 @@ const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
     if (type === 'bar') {
       const n = data.length;
       const labelWidth = horizontal ? Math.min(180, Math.max(...data.map((d) => String(d[x]).length)) * 7 + 12) : 0;
-      const band = horizontal ? (n * 30) : (width - 64) / n;
+      const leftMargin = narrow ? 40 : 48;
+      const band = horizontal ? (n * 30) : (width - leftMargin - 16) / n;
       const inset = horizontal ? Math.max(0, (30 - BAR_MAX) / 2) : Math.max(0, (band - BAR_MAX) / 2);
       const longest = Math.max(...data.map((d) => String(d[x]).length));
-      const rotate = !horizontal && band < longest * 7 + 8;
+      // Labels too wide for their column first wrap at spaces ("0-3 months" -> two lines); only a
+      // single word that still does not fit is rotated.
+      const tooWide = !horizontal && band < longest * 7 + 8;
+      const wrapped = new Map(data.map((d) => [d[x], wrapLabel(d[x], Math.max(3, Math.floor((band - 2) / 7)))]));
+      const canWrap = tooWide && [...wrapped.values()].every((w) => w.fits);
+      const wrapLines = canWrap ? Math.max(...[...wrapped.values()].map((w) => w.lines)) : 1;
+      const rotate = tooWide && !canWrap;
       const fillFor = (d) => (highlight === null || d[x] === highlight ? t.accent : t.mute);
       const radii = horizontal ? { rx2y1: 4, rx2y2: 4 } : { rx1y1: 4, rx2y1: 4 };
       // Thin the bar along the band axis only (inset would also shorten it along the value axis).
@@ -144,10 +152,17 @@ const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
         : Plot.plot({
             ...base,
             height: narrow ? 260 : 320,
-            marginLeft: 48,
+            marginLeft: leftMargin,
             marginTop: 24,
-            marginBottom: rotate ? 64 : 36,
-            x: { label: null, domain: data.map((d) => d[x]), tickSize: 0, tickRotate: rotate ? -35 : 0, padding: 0 },
+            marginBottom: rotate ? 64 : 22 + 14 * wrapLines,
+            x: {
+              label: null,
+              domain: data.map((d) => d[x]),
+              tickSize: 0,
+              tickRotate: rotate ? -35 : 0,
+              padding: 0,
+              ...(canWrap ? { tickFormat: (v) => wrapped.get(v)?.text ?? String(v) } : {}),
+            },
             y: { grid: true, label: null, tickFormat: fmtTick },
             marks: [
               Plot.gridY({ stroke: t.rule, strokeOpacity: 1 }),
@@ -181,7 +196,7 @@ const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
         marginLeft: 48,
         marginTop: 28,
         marginBottom: 32,
-        marginRight: withLabels ? 84 : 20,
+        marginRight: withLabels ? endLabelMargin(names) : 20,
         x: { label: null, tickSize: 0, ...(isDate ? { ticks: narrow ? 4 : 8 } : {}) },
         y: { grid: true, label: null, tickFormat: fmtTick, zero: true },
         marks: [
@@ -212,7 +227,7 @@ const columns = chart.rows.length ? Object.keys(chart.rows[0]) : [];
     }
 
     let plot = build(false);
-    if (series && names.length <= 4) {
+    if (series && names.length <= 4 && canShowEndLabels(names, width)) {
       // Direct labels only if the end-points are far enough apart vertically to avoid collisions.
       const ys = ends.map((d) => plot.scale('y').apply(d[y])).sort((a, b) => a - b);
       const gaps = ys.slice(1).map((v, i) => v - ys[i]);
