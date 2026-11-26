@@ -17,7 +17,7 @@ Business question, who decides what, dataset + license, grain of the main fact t
 3. `sql/01_staging` → `sql/02_marts`: one file per table, numbered for order.
 4. `python/checks.py`: unique keys, no NULLs in required fields, dates inside the data period, totals that reconcile with the source.
 5. `sql/03_analysis/<name>.sql`: one query per chart; aggregated; the file name is the output name.
-6. Declare each chart in `project.yaml` (`type: line|bar`, `x`, `y` column names; `series` for several lines, `horizontal` for ranked bars). Add up to 4 `kpis` (optional), and a `headline` if this should be the featured project. The first chart you declare is also the mini preview on the project's card on the home page; put `card: true` on another chart if its first series would read badly as one number (the card shows first value to last value of the first series only). Add `takeaways` (1 to 3 plain sentences) to show the answer above the charts.
+6. Declare each chart in `project.yaml` (`type: line|bar`, `x`, `y` column names; `series` for several lines, `horizontal` for ranked bars). Add up to 4 `kpis` (optional), and a `headline` if this should be the featured project. The first chart you declare is also the mini preview on the project's card on the home page; put `card: true` on another chart if its first series would read badly as one number (the card shows first value to last value of the first series only). Add `takeaways` (1 to 3 plain sentences) to show the answer above the charts, and `card_summary` (one short sentence, under 160 characters) when the `summary` is too long for the home card.
 7. Run it: `uv run python -m shared.cli run <category>/<slug>`.
 8. Write `case-study.md` (structure is in the template) and fill `README.md` key findings.
 

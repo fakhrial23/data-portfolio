@@ -133,6 +133,7 @@ def validate(project: Project) -> list[str]:
     if "featured" in meta and not isinstance(meta["featured"], bool):
         problems.append("'featured' must be true or false")
     problems += _validate_takeaways(meta.get("takeaways"))
+    problems += _validate_card_summary(meta.get("card_summary"))
     if meta.get("featured") is True:
         if not str(meta.get("headline", "")).strip():
             problems.append(
@@ -149,6 +150,18 @@ def validate(project: Project) -> list[str]:
         problems.append("case-study.md is missing")
 
     return problems
+
+
+def _validate_card_summary(card_summary) -> list[str]:
+    """Optional `card_summary`: a short sentence for the home card (the summary can be longer)."""
+    if card_summary is None:
+        return []
+    text = card_summary.strip() if isinstance(card_summary, str) else ""
+    if not text:
+        return ["card_summary must be a non-empty sentence"]
+    if len(text) > 160:
+        return [f"card_summary is {len(text)} characters; keep it under 160"]
+    return []
 
 
 def _validate_takeaways(takeaways) -> list[str]:

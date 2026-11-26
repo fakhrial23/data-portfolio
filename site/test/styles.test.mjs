@@ -51,3 +51,10 @@ test('intro: two columns (text + glance panel) only when the content area is wid
 test('intro: the glance boxes share the row when stacked under the text', () => {
   assert.match(rule('.glance > div'), /flex:\s*1 1/);
 });
+
+test('key numbers: on a phone the KPI cards sit two per row, not one tall stack', () => {
+  const css = fs.readFileSync(new URL('../src/styles/site.css', import.meta.url), 'utf8');
+  const phone = css.match(/@media \(max-width: 720px\)\s*\{[^@]*?\.kpis\s*\{[^}]*\}/);
+  assert.ok(phone, 'a phone media query styles .kpis');
+  assert.match(phone[0], /repeat\(2, minmax\(0, 1fr\)\)/);
+});

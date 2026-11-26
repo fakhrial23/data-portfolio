@@ -7,6 +7,7 @@ status: draft          # placeholder | draft | published  (only 'published' goes
 # featured: true       # the ONE project listed first on the home page; then 'headline' (and a chart) are required
 # headline: "One sentence that states the finding, e.g. 'Growth leans on new customers: only 3% buy twice'."
 summary: "One or two sentences: the business question and the headline finding."
+# card_summary: "One short sentence (under 160 characters) for the home card, when the summary is long."
 tools: [PostgreSQL, SQL, Python]
 
 dataset:

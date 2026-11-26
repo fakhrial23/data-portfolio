@@ -100,3 +100,10 @@ test('glanceFacts: a missing dataset, quality file or non-numeric passed count n
   const odd = [{ meta: {} }, { meta: { dataset: null }, quality: { passed: 'x' } }];
   assert.deepEqual(glanceFacts(odd), [{ label: 'Projects', value: 2 }]);
 });
+
+test('cardSummary: an explicit card_summary wins over the headline and the summary', () => {
+  const meta = { headline: 'Finding.', summary: 'Long summary.', card_summary: '  Short card text.  ' };
+  assert.equal(cardSummary({ featured: true, meta }), 'Short card text.');
+  assert.equal(cardSummary({ featured: false, meta }), 'Short card text.');
+  assert.equal(cardSummary({ featured: false, meta: { summary: 'S', card_summary: '   ' } }), 'S');
+});

@@ -20,8 +20,13 @@ export function introLinks(profile) {
   return links;
 }
 
-/** Card text: the featured project leads with its one-sentence finding, the rest with their summary. */
+/**
+ * Card text: an explicit `card_summary` wins; otherwise the featured project leads with its
+ * one-sentence finding and the rest with their summary.
+ */
 export function cardSummary(project) {
+  const own = typeof project.meta?.card_summary === 'string' ? project.meta.card_summary.trim() : '';
+  if (own) return own;
   const headline = typeof project.meta?.headline === 'string' ? project.meta.headline.trim() : '';
   if (project.featured === true && headline) return headline;
   return project.meta?.summary ?? '';

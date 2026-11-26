@@ -5,6 +5,7 @@
 title: "LendingClub: does the rate pay for the risk?"
 status: draft          # do NOT publish before the Kaggle competition data rules have been read
 summary: "Do the higher rates on riskier loan grades pay for their extra losses? Only partly: on 23,588 finished LendingClub loans (US, 2007-2011), grade A collected 60% of its promised return and grade G 29%, mostly because of defaults, so the cash premium for taking risk was real but modest."
+card_summary: "Do the higher rates on riskier loan grades pay for their losses? Only partly: grade A collected 60% of its promised return, grade G 29%."
 tools: [PostgreSQL, SQL, Python]
 
 # Shown above the charts so the answer comes before the detail (1 to 3 sentences, plain text).

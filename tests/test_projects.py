@@ -289,3 +289,22 @@ def test_valid_takeaways_pass(tmp_path):
     make_project(tmp_path, yaml_text=_with_takeaways('takeaways: ["First point.", "Second."]\n'))
     (project,) = projects.discover(tmp_path)
     assert projects.validate(project) == []
+
+
+def test_card_summary_must_be_a_short_non_empty_string(tmp_path):
+    bad = {
+        "blank": 'card_summary: "   "\n',
+        "not text": "card_summary: [a, b]\n",
+        "too long": 'card_summary: "' + "x" * 161 + '"\n',
+    }
+    for name, block in bad.items():
+        folder = tmp_path / name.replace(" ", "-")
+        make_project(folder, yaml_text=VALID_YAML + block)
+        (project,) = projects.discover(folder)
+        assert any("card_summary" in p for p in projects.validate(project)), name
+
+
+def test_valid_card_summary_passes(tmp_path):
+    make_project(tmp_path, yaml_text=VALID_YAML + 'card_summary: "A short card sentence."\n')
+    (project,) = projects.discover(tmp_path)
+    assert projects.validate(project) == []

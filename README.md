@@ -2,14 +2,14 @@
 
 End-to-end data/BI analysis projects, grouped by category. Each one takes a public dataset from raw files to a SQL model, a quality gate, interactive charts, and a written case study with recommendations.
 
-Website: https://fakhrial23.github.io/data-portfolio/ _(live after the first GitHub Pages deploy)_
+Website: https://fakhrial23.github.io/data-portfolio/
 
 ## Projects
 
 | Category | Project | Question | Status |
 |---|---|---|---|
 | Retail | [Olist: growth that does not come back](projects/retail/olist-growth-quality/) | Where does a marketplace's growth come from, and does a bad delivery cost it repeat buyers? | published |
-| Fintech | _second project in progress_ | | planned |
+| Fintech | [LendingClub: does the rate pay for the risk?](projects/fintech/lendingclub-grade-returns/) | Do the higher interest rates on riskier loan grades pay for their extra losses? | draft (in review, not on the site yet) |
 
 _Run `uv run python -m shared.cli list` for the live list._
 
