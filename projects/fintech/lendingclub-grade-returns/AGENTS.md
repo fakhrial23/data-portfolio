@@ -4,7 +4,7 @@ Repo-wide rules are in the root `AGENTS.md` and `CONTEXT.md`; this file holds on
 
 - **Business question:** Do the higher interest rates charged on riskier loan grades actually pay for their extra losses, once defaults and recoveries are counted?
 - **Audience / decision:** A head of credit or portfolio at a consumer lender, deciding which risk segments (grade, term, purpose) to grow, reprice or tighten.
-- **Dataset:** Kaggle competition `loan-default-pred` (`loan_train.csv`), a re-packaging of LendingClub loans issued 2007-06 to 2011-12 (US, financial-crisis era). 27,003 finished loans, 47 columns (23,588 analysed, see Population below). **The competition's Competition Data rules have NOT been read yet: do not set `status: published` before they are.** `loan_test.csv` has no outcome column and is not used.
+- **Dataset:** Kaggle competition `loan-default-pred` (`loan_train.csv`), a re-packaging of LendingClub loans issued 2007-06 to 2011-12 (US, financial-crisis era). 27,003 finished loans, 47 columns (23,588 analysed, see Population below). The owner read the competition's Competition Data rules and confirmed public use on 2026-11-27. `loan_test.csv` has no outcome column and is not used.
 - **Grain of the main fact table:** `fct_loans`, one row = one loan.
 - **Project-specific metric definitions:**
   - Value base = `funded_amnt` (what the lender advanced), not `loan_amnt`.
@@ -17,4 +17,4 @@ Repo-wide rules are in the root `AGENTS.md` and `CONTEXT.md`; this file holds on
   - Outcome-side columns (`total_pymnt*`, `total_rec_*`, `recoveries`, `collection_recovery_fee`, `last_pymnt_*`, `out_prncp*`) measure results only, never origination attributes.
 - **Not loaded on purpose:** `desc`, `title`, `emp_title`, `url`, `member_id`, `zip_code` (free text or identifying).
 - **Known data issues and how they are handled:** 60-month loans issued after March 2011 are cut off by the end of the file (left out, see Population); sparse 2007 vintage (185 loans) is merged with 2008 as "2007-2008"; sample of unknown sampling method; no rejected applications; no payment dates, so no true annualised return.
-- **Status / next step:** draft. Pipeline, 25 checks, 5 charts and case study built; an independent review found the censoring problem (fixed). Before `published`: the owner reads the case study and the Kaggle competition data rules.
+- **Status:** published (2026-11-27). Pipeline, 25 checks, 5 charts and case study built; an independent review found the censoring problem (fixed); the owner approved the case study and the data rules.

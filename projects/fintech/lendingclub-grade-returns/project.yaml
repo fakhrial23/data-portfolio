@@ -3,7 +3,7 @@
 # The Postgres schema is derived as <category>_<slug> with "-" replaced by "_".
 
 title: "LendingClub: does the rate pay for the risk?"
-status: draft          # do NOT publish before the Kaggle competition data rules have been read
+status: published      # owner read the Kaggle competition data rules and confirmed public use (2026-11-27)
 summary: "Do the higher rates on riskier loan grades pay for their extra losses? Only partly: on 23,588 finished LendingClub loans (US, 2007-2011), grade A collected 60% of its promised return and grade G 29%, mostly because of defaults, so the cash premium for taking risk was real but modest."
 card_summary: "Do the higher rates on riskier loan grades pay for their losses? Only partly: grade A collected 60% of its promised return, grade G 29%."
 tools: [PostgreSQL, SQL, Python]
@@ -17,7 +17,7 @@ takeaways:
 dataset:
   name: "LendingClub loans, Kaggle competition loan-default-pred (loan_train.csv)"
   source_url: "https://www.kaggle.com/competitions/loan-default-pred"
-  license: "Kaggle competition data rules (to be read before publishing)"
+  license: "Kaggle competition data rules"
 
 kpis:
   - {label: "Finished loans analysed", file: outputs/summary.json, column: loans, agg: last, format: number, note: "Issued 2007-2011, US; 3,415 cut-off 60-month loans left out"}

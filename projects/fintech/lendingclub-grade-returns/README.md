@@ -3,7 +3,7 @@
 > Do the higher interest rates on riskier loan grades pay for their extra losses? Only partly: grade A collected 60% of the return it promised and grade G 29%, mostly because of defaults.
 
 ## Dataset
-- Source: Kaggle competition [loan-default-pred](https://www.kaggle.com/competitions/loan-default-pred) (`loan_train.csv`), LendingClub loans | License: Kaggle competition data rules, to be read before publishing | Period: loans issued 2007-06 to 2011-12 (US) | Size: 27,003 finished loans, 23,588 analysed (60-month loans issued after March 2011 are left out because the file was cut before they finished)
+- Source: Kaggle competition [loan-default-pred](https://www.kaggle.com/competitions/loan-default-pred) (`loan_train.csv`), LendingClub loans | License: Kaggle competition data rules | Period: loans issued 2007-06 to 2011-12 (US) | Size: 27,003 finished loans, 23,588 analysed (60-month loans issued after March 2011 are left out because the file was cut before they finished)
 
 ## How to run
 ```bash

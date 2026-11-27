@@ -9,7 +9,7 @@ Website: https://fakhrial23.github.io/data-portfolio/
 | Category | Project | Question | Status |
 |---|---|---|---|
 | Retail | [Olist: growth that does not come back](projects/retail/olist-growth-quality/) | Where does a marketplace's growth come from, and does a bad delivery cost it repeat buyers? | published |
-| Fintech | [LendingClub: does the rate pay for the risk?](projects/fintech/lendingclub-grade-returns/) | Do the higher interest rates on riskier loan grades pay for their extra losses? | draft (in review, not on the site yet) |
+| Fintech | [LendingClub: does the rate pay for the risk?](projects/fintech/lendingclub-grade-returns/) | Do the higher interest rates on riskier loan grades pay for their extra losses? | published |
 
 _Run `uv run python -m shared.cli list` for the live list._
 
